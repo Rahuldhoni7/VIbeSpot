@@ -75,15 +75,25 @@ function renderSongs(songs) {
       songDiv.appendChild(img);
     }
 
-    // Play/Pause text button
-    const playPauseBtn = document.createElement('div');
+    // Play/Pause SVG Button
+    const playPauseBtn = document.createElement('button');
     playPauseBtn.className = 'playPauseBtn';
-    playPauseBtn.textContent = 'Play';
+    playPauseBtn.setAttribute('aria-label', 'Play/Pause');
+
+    playPauseBtn.innerHTML = `
+      <svg class="playIcon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="#00d4ff">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      <svg class="pauseIcon hidden" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="#00d4ff">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+      </svg>
+    `;
+
     playPauseBtn.addEventListener('click', () => {
       handlePlayPause(index);
     });
-    songDiv.appendChild(playPauseBtn);
 
+    songDiv.appendChild(playPauseBtn);
     container.appendChild(songDiv);
   });
 }
@@ -128,7 +138,6 @@ function setupListeners() {
 }
 
 function handlePlayPause(index) {
-  // If clicking on already playing song, toggle play/pause
   if (currentIndex === index) {
     if (miniAudio.paused) {
       miniAudio.play();
@@ -138,7 +147,6 @@ function handlePlayPause(index) {
       updatePlayPauseBtn(index, false);
     }
   } else {
-    // Start new song
     currentIndex = index;
     loadSong(allSongs[index]);
     miniAudio.play();
@@ -161,12 +169,22 @@ function showMiniPlayer() {
 }
 
 function updatePlayPauseBtn(index, isPlaying) {
-  // Update the clicked song button text
   const songDivs = container.querySelectorAll('.song');
   songDivs.forEach((div, i) => {
     const btn = div.querySelector('.playPauseBtn');
+    if (!btn) return;
+
+    const playIcon = btn.querySelector('.playIcon');
+    const pauseIcon = btn.querySelector('.pauseIcon');
+
     if (i === index) {
-      btn.textContent = isPlaying ? 'Pause' : 'Play';
+      if (isPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+      }
     }
   });
 }
@@ -176,7 +194,13 @@ function resetOtherPlayButtons(activeIndex) {
   songDivs.forEach((div, i) => {
     if (i !== activeIndex) {
       const btn = div.querySelector('.playPauseBtn');
-      btn.textContent = 'Play';
+      if (!btn) return;
+
+      const playIcon = btn.querySelector('.playIcon');
+      const pauseIcon = btn.querySelector('.pauseIcon');
+
+      playIcon.classList.remove('hidden');
+      pauseIcon.classList.add('hidden');
     }
   });
 }

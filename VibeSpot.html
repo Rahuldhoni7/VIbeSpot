@@ -17,7 +17,7 @@
   <div id="appContainer">
     <div id="songs">Loading songs...</div>
 
-    <div id="miniPlayer" class="hidden">
+    <div id="miniPlayer" class="hidden" aria-label="Mini Audio Player">
       <div id="miniPlayerContent">
         <img id="miniCover" src="" alt="Cover" />
         <div id="miniSongInfo">
@@ -27,12 +27,32 @@
 
         <audio id="miniAudio" preload="metadata"></audio>
 
+        <input
+          type="range"
+          id="progressBar"
+          min="0"
+          max="100"
+          value="0"
+          aria-label="Audio progress"
+        />
+
         <div id="controls">
-          <button id="shuffleBtn" class="controlBtn">Shuffle</button>
-          <button id="repeatBtn" class="controlBtn">Repeat</button>
+          <button id="shuffleBtn" class="controlBtn" aria-pressed="false" aria-label="Shuffle">Shuffle</button>
+          <button id="repeatBtn" class="controlBtn" aria-pressed="false" aria-label="Repeat">Repeat</button>
         </div>
 
-        <input type="range" id="progressBar" min="0" max="100" value="0" />
+        <!-- Play/Pause Toggle Button -->
+        <button id="playPauseBtn" aria-label="Play/Pause" class="controlBtn" style="margin-top: 15px;">
+          <!-- Play Icon (default visible) -->
+          <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#00d4ff" viewBox="0 0 24 24" style="display: block;">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <!-- Pause Icon (hidden initially) -->
+          <svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#00d4ff" viewBox="0 0 24 24" style="display: none;">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+
       </div>
     </div>
   </div>
