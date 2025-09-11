@@ -17,21 +17,45 @@
   <div id="appContainer">
     <div id="songs">Loading songs...</div>
 
+    <!-- Mini Player -->
     <div id="miniPlayer" class="hidden">
       <div id="miniPlayerContent">
-        <img id="miniCover" src="" alt="Cover" />
+        <!-- Cover Image -->
+        <img id="miniCover" src="/images/default-image.jpg" alt="Cover" />
+
+        <!-- Song Info -->
         <div id="miniSongInfo">
           <h3 id="miniTitle"></h3>
           <p id="miniArtist"></p>
+          <div id="timeInfo">
+            <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+          </div>
         </div>
 
+        <!-- Audio Element -->
         <audio id="miniAudio" preload="metadata"></audio>
 
+        <!-- Controls -->
         <div id="controls">
+          <!-- Play/Pause Button -->
+          <button id="playPauseBtn" class="controlBtn">
+            <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40">
+              <path d="M8 5v14l11-7z" fill="currentColor" />
+            </svg>
+            <svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40">
+              <path d="M6 19h4V5H6zm8-14h4v14h-4z" fill="currentColor" />
+            </svg>
+          </button>
+
+          <!-- Shuffle & Repeat Buttons -->
           <button id="shuffleBtn" class="controlBtn">Shuffle</button>
           <button id="repeatBtn" class="controlBtn">Repeat</button>
+
+          <!-- Close Button (X) -->
+          <button id="closeBtn" class="closeBtn">X</button>
         </div>
 
+        <!-- Progress Bar -->
         <input type="range" id="progressBar" min="0" max="100" value="0" />
       </div>
     </div>
